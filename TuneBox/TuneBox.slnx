@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../TuneBox.UnitTests/TuneBox.UnitTests.csproj" Id="55c04ef8-d530-47bb-af9d-29429df74588" />
   <Project Path="TuneBox.csproj" />
 </Solution>
