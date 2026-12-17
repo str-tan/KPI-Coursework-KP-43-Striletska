@@ -1,0 +1,53 @@
+﻿@model SongCreateUpdateDto
+@{
+    ViewData["Title"] = "Нова пісня";
+    var artists = ViewBag.Artists as List<ArtistResponseDto> ?? new();
+}
+
+<section class="panel glass form-page">
+    <div class="panel-header">
+        <h2>Нова пісня</h2>
+        <a asp-controller="SongsMvc" asp-action="Index" class="btn btn-ghost btn-sm">← Назад</a>
+    </div>
+
+    <form method="post" asp-controller="SongsMvc" asp-action="Create" id="song-form" class="glass-inner form-box" novalidate>
+        <div asp-validation-summary="All" id="validation-summary" class="validation-summary"></div>
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label asp-for="Title">Назва пісні</label>
+                <input asp-for="Title" id="song-title" placeholder="Ввести назву пісні">
+                <span asp-validation-for="Title" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Duration">Тривалість (сек, 10–600)</label>
+                <input asp-for="Duration" type="number" id="song-duration" placeholder="Вказати тривалість">
+                <span asp-validation-for="Duration" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Genre">Жанр</label>
+                <input asp-for="Genre" id="song-genre" placeholder="Ввести жанр">
+                <span asp-validation-for="Genre" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ArtistId">Виконавець</label>
+                <select asp-for="ArtistId" id="song-artist-id">
+                    <option value="0">— Обрати виконавця —</option>
+                    @foreach (var a in artists)
+                    {
+                        <option value="@a.Id">@a.Name (#@a.Id)</option>
+                    }
+                </select>
+                <span asp-validation-for="ArtistId" class="field-validation-error"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" id="btn-save-song" class="btn btn-primary">Додати пісню</button>
+            <a asp-controller="SongsMvc" asp-action="Index" class="btn btn-ghost">Скасувати</a>
+        </div>
+    </form>
+</section>

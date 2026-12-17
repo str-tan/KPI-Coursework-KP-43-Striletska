@@ -1,0 +1,32 @@
+﻿@model PlaylistCreateUpdateDto
+@{
+    ViewData["Title"] = "Редагування плейлиста";
+}
+
+<section class="panel glass form-page">
+    <div class="panel-header">
+        <h2>Редагування плейлиста #@ViewBag.PlaylistId</h2>
+        <a asp-controller="PlaylistsMvc" asp-action="Details" asp-route-id="@ViewBag.PlaylistId" class="btn btn-ghost btn-sm">← Назад</a>
+    </div>
+
+    <form method="post" asp-controller="PlaylistsMvc" asp-action="Edit" asp-route-id="@ViewBag.PlaylistId" id="playlist-form" class="glass-inner form-box" novalidate>
+        <div asp-validation-summary="All" id="validation-summary" class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="Name">Назва плейлиста</label>
+            <input asp-for="Name" id="playlist-name">
+            <span asp-validation-for="Name" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description">Опис</label>
+            <input asp-for="Description" id="playlist-description">
+            <span asp-validation-for="Description" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" id="btn-save-playlist" class="btn btn-primary">Зберегти</button>
+            <a asp-controller="PlaylistsMvc" asp-action="Details" asp-route-id="@ViewBag.PlaylistId" class="btn btn-ghost">Скасувати</a>
+        </div>
+    </form>
+</section>

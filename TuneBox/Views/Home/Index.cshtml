@@ -1,0 +1,82 @@
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Головна";
+    var totalMins = Model.TotalDurationSeconds / 60;
+    var totalSecs = Model.TotalDurationSeconds % 60;
+}
+
+<section class="panel glass">
+    <div class="panel-header">
+        <div>
+            <h2>Огляд музичної бібліотеки</h2>
+            <p class="subtitle">Керування виконавцями, каталогом пісень та розумними плейлистами</p>
+        </div>
+        <div class="card-actions" style="margin-top: 0;">
+            <a asp-controller="ArtistsMvc" asp-action="Create" id="btn-quick-artist" class="btn btn-primary">+ Виконавець</a>
+            <a asp-controller="SongsMvc" asp-action="Create" id="btn-quick-song" class="btn btn-sky">+ Пісня</a>
+            <a asp-controller="PlaylistsMvc" asp-action="Generate" id="btn-quick-generate" class="btn btn-ghost">Автоплейлист</a>
+        </div>
+    </div>
+
+    <div class="dashboard-stats">
+        <div class="stat-card glass-inner">
+            <span class="stat-label">Виконавців</span>
+            <strong id="dashboard-artists-count" class="stat-value">@Model.ArtistsCount</strong>
+        </div>
+        <div class="stat-card glass-inner">
+            <span class="stat-label">Пісень</span>
+            <strong id="dashboard-songs-count" class="stat-value">@Model.SongsCount</strong>
+        </div>
+        <div class="stat-card glass-inner">
+            <span class="stat-label">Плейлистів</span>
+            <strong id="dashboard-playlists-count" class="stat-value">@Model.PlaylistsCount</strong>
+        </div>
+        <div class="stat-card glass-inner">
+            <span class="stat-label">Загальна тривалість</span>
+            <strong id="dashboard-total-duration" class="stat-value">@($"{totalMins}:{totalSecs:D2}")</strong>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="glass-inner form-box">
+            <div class="form-title">Популярні жанри</div>
+            @if (!Model.TopGenres.Any())
+            {
+                <div class="empty-state">Пісень поки немає</div>
+            }
+            else
+            {
+                <div class="genre-list">
+                    @foreach (var item in Model.TopGenres)
+                    {
+                        <a asp-controller="SongsMvc" asp-action="Index" asp-route-genre="@item.Genre" class="genre-tag">
+                            @item.Genre (@item.Count)
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="glass-inner form-box">
+            <div class="form-title">Останні плейлисти</div>
+            @if (!Model.RecentPlaylists.Any())
+            {
+                <div class="empty-state">Плейлистів поки немає</div>
+            }
+            else
+            {
+                <div class="artists-list">
+                    @foreach (var pl in Model.RecentPlaylists)
+                    {
+                        <a asp-controller="PlaylistsMvc" asp-action="Details" asp-route-id="@pl.Id" class="artist-card brand-link">
+                            <div class="artist-card-top">
+                                <div class="artist-name">@pl.Name</div>
+                                <span class="id-badge">@pl.SongsCount треків</span>
+                            </div>
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</section>

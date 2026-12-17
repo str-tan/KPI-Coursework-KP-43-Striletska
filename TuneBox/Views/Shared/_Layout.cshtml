@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] — TuneBox</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/styles.css" asp-append-version="true">
+</head>
+<body>
+    <!-- Декоративні розмиті градієнтні фігури на фоні -->
+    <div class="bg-shapes" aria-hidden="true">
+        <div class="blob blob-fuchsia"></div>
+        <div class="blob blob-sky"></div>
+        <div class="blob blob-grape"></div>
+    </div>
+
+    <!-- Шапка з навігацією -->
+    <header class="header glass">
+        <div class="container header-inner">
+            <a asp-controller="Home" asp-action="Index" class="brand brand-link" id="nav-brand">
+                <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="hpGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#84D175" />
+                            <stop offset="100%" stop-color="#E6FBDA" />
+                        </linearGradient>
+                        <linearGradient id="boltGrad" x1="26" y1="20" x2="39" y2="48" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFF8D2" />
+                            <stop offset="100%" stop-color="#84D175" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Дужка навушників -->
+                    <path d="M15 35V29C15 18.5 22.6 11 32 11C41.4 11 49 18.5 49 29V35"
+                          stroke="url(#hpGrad)" stroke-width="5.5" stroke-linecap="round" />
+                    <!-- Ліва та права чаші -->
+                    <rect x="9" y="32" width="11" height="21" rx="5" fill="url(#hpGrad)" />
+                    <rect x="44" y="32" width="11" height="21" rx="5" fill="url(#hpGrad)" />
+                    <!-- Акцентні амбушюри -->
+                    <rect x="19" y="35" width="4" height="15" rx="2" fill="#3E5BA3" />
+                    <rect x="41" y="35" width="4" height="15" rx="2" fill="#3E5BA3" />
+                    <!-- Блискавка по центру -->
+                    <path d="M34.5 21L26 34.5H32.2L29.5 47L39 31.5H32.8L34.5 21Z" fill="url(#boltGrad)" />
+                </svg>
+                <div>
+                    <h1>TuneBox</h1>
+                    <p class="subtitle">Музична бібліотека</p>
+                </div>
+            </a>
+
+            <nav class="main-nav" aria-label="Головна навігація">
+                <a asp-controller="Home" asp-action="Index" id="nav-home" class="nav-link">Головна</a>
+                <a asp-controller="ArtistsMvc" asp-action="Index" id="nav-artists" class="nav-link">Виконавці</a>
+                <a asp-controller="SongsMvc" asp-action="Index" id="nav-songs" class="nav-link">Пісні</a>
+                <a asp-controller="PlaylistsMvc" asp-action="Index" id="nav-playlists" class="nav-link">Плейлисти</a>
+                <a asp-controller="PlaylistsMvc" asp-action="Generate" id="nav-generate" class="nav-link nav-accent">Генератор</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        @if (TempData["Success"] != null)
+        {
+            <div id="alert-success" class="alert-banner success" role="alert">@TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div id="alert-error" class="alert-banner error" role="alert">@TempData["Error"]</div>
+        }
+
+        @RenderBody()
+    </main>
+</body>
+</html>

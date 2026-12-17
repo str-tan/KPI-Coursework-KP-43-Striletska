@@ -1,0 +1,64 @@
+﻿@model ArtistDetailsViewModel
+@{
+    ViewData["Title"] = Model.Statistics.ArtistName;
+    var s = Model.Statistics;
+}
+
+<section class="panel glass">
+    <div class="panel-header">
+        <div>
+            <h2 id="artist-details-name">@s.ArtistName</h2>
+            <p class="subtitle">@s.Country · ID #@s.ArtistId</p>
+        </div>
+        <div class="card-actions" style="margin-top: 0;">
+            <a asp-controller="SongsMvc" asp-action="Create" asp-route-artistId="@s.ArtistId" id="btn-add-artist-song" class="btn btn-primary btn-sm">+ Додати пісню</a>
+            <a asp-controller="ArtistsMvc" asp-action="Edit" asp-route-id="@s.ArtistId" class="btn btn-ghost btn-sm">Редагувати</a>
+            <a asp-controller="ArtistsMvc" asp-action="Index" class="btn btn-ghost btn-sm">← Всі виконавці</a>
+        </div>
+    </div>
+
+    <div class="dashboard-stats">
+        <div class="stat-card glass-inner">
+            <span class="stat-label">Треків / Ліміт</span>
+            <strong id="stat-songs-limit" class="stat-value">@s.SongsCount / @s.MaxSongsLimit (@s.LimitUsagePercent%)</strong>
+        </div>
+        <div class="stat-card glass-inner">
+            <span class="stat-label">Загальна тривалість</span>
+            <strong id="stat-total-duration" class="stat-value">@s.TotalDurationSeconds с</strong>
+        </div>
+        <div class="stat-card glass-inner">
+            <span class="stat-label">Середня тривалість</span>
+            <strong id="stat-avg-duration" class="stat-value">@s.AverageDurationSeconds с</strong>
+        </div>
+        <div class="stat-card glass-inner">
+            <span class="stat-label">Головний жанр</span>
+            <strong id="stat-top-genre" class="stat-value">@s.TopGenre</strong>
+        </div>
+    </div>
+
+    <h3 class="section-subtitle">Пісні виконавця</h3>
+    @if (!Model.Songs.Any())
+    {
+        <div class="empty-state">У цього виконавця ще немає пісень</div>
+    }
+    else
+    {
+        <div class="songs-grid">
+            @foreach (var song in Model.Songs)
+            {
+                <article class="song-card">
+                    <div>
+                        <div class="song-header">
+                            <h3 class="song-title">@song.Title</h3>
+                            <span class="id-badge">#@song.Id</span>
+                        </div>
+                    </div>
+                    <div class="song-meta">
+                        <span class="genre-tag">@song.Genre</span>
+                        <span class="duration-text">@($"{song.Duration / 60}:{song.Duration % 60:D2} ({song.Duration} с)")</span>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>

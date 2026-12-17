@@ -84,8 +84,7 @@ namespace TuneBox
 
             app.UseHttpsRedirection();
 
-            // Роздачу клієнтської частини з wwwroot
-            app.UseDefaultFiles();
+            // Роздача статичних файлів (styles.css тощо) з wwwroot
             app.UseStaticFiles();
 
             app.UseRouting();

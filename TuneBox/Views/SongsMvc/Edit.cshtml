@@ -1,0 +1,52 @@
+﻿@model SongCreateUpdateDto
+@{
+    ViewData["Title"] = "Редагування пісні";
+    var artists = ViewBag.Artists as List<ArtistResponseDto> ?? new();
+}
+
+<section class="panel glass form-page">
+    <div class="panel-header">
+        <h2>Редагування пісні #@ViewBag.SongId</h2>
+        <a asp-controller="SongsMvc" asp-action="Index" class="btn btn-ghost btn-sm">← Назад</a>
+    </div>
+
+    <form method="post" asp-controller="SongsMvc" asp-action="Edit" asp-route-id="@ViewBag.SongId" id="song-form" class="glass-inner form-box" novalidate>
+        <div asp-validation-summary="All" id="validation-summary" class="validation-summary"></div>
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label asp-for="Title">Назва пісні</label>
+                <input asp-for="Title" id="song-title">
+                <span asp-validation-for="Title" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Duration">Тривалість (сек, 10–600)</label>
+                <input asp-for="Duration" type="number" id="song-duration">
+                <span asp-validation-for="Duration" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Genre">Жанр</label>
+                <input asp-for="Genre" id="song-genre">
+                <span asp-validation-for="Genre" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ArtistId">Виконавець</label>
+                <select asp-for="ArtistId" id="song-artist-id">
+                    @foreach (var a in artists)
+                    {
+                        <option value="@a.Id">@a.Name (#@a.Id)</option>
+                    }
+                </select>
+                <span asp-validation-for="ArtistId" class="field-validation-error"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" id="btn-save-song" class="btn btn-primary">Зберегти зміни</button>
+            <a asp-controller="SongsMvc" asp-action="Index" class="btn btn-ghost">Скасувати</a>
+        </div>
+    </form>
+</section>

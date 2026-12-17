@@ -1,0 +1,97 @@
+﻿@model PlaylistDetailsViewModel
+@{
+    var pl = Model.Playlist;
+    ViewData["Title"] = pl.Name;
+    var durationPercent = Model.MaxPlaylistDurationSeconds > 0
+        ? Math.Min(100, (int)Math.Round((double)pl.TotalDurationSeconds / Model.MaxPlaylistDurationSeconds * 100))
+        : 0;
+}
+
+<section class="panel glass">
+    <div class="panel-header">
+        <div>
+            <div class="panel-title-wrap">
+                <h2 id="playlist-details-name">@pl.Name</h2>
+                @if (pl.IsLocked)
+                {
+                    <span id="playlist-lock-badge" class="lock-badge">Заблоковано</span>
+                }
+            </div>
+            <p class="subtitle">@(string.IsNullOrWhiteSpace(pl.Description) ? "Без опису" : pl.Description)</p>
+        </div>
+
+        <div class="card-actions" style="margin-top: 0;">
+            <form method="post" asp-controller="PlaylistsMvc" asp-action="ToggleLock" asp-route-id="@pl.Id" class="inline-form">
+                <button type="submit" id="btn-toggle-lock" class="btn btn-sky btn-sm">
+                    @(pl.IsLocked ? "Розблокувати" : "Заблокувати")
+                </button>
+            </form>
+            <form method="post" asp-controller="PlaylistsMvc" asp-action="Delete" asp-route-id="@pl.Id" class="inline-form">
+                <button type="submit" id="btn-delete-playlist" class="btn btn-danger-ghost btn-sm">Видалити</button>
+            </form>
+            <a asp-controller="PlaylistsMvc" asp-action="Index" class="btn btn-ghost btn-sm">← До списку</a>
+        </div>
+    </div>
+
+    <div class="dashboard-stats">
+        <div class="stat-card glass-inner">
+            <span class="stat-label">Треків</span>
+            <strong id="playlist-songs-count" class="stat-value">@pl.SongsCount / @Model.MaxSongsPerPlaylist</strong>
+        </div>
+        <div class="stat-card glass-inner">
+            <span class="stat-label">Тривалість</span>
+            <strong id="playlist-total-duration" class="stat-value">@pl.TotalDurationSeconds / @Model.MaxPlaylistDurationSeconds с</strong>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: @durationPercent%"></div>
+            </div>
+        </div>
+    </div>
+
+    <form method="post" asp-controller="PlaylistsMvc" asp-action="AddSong" id="add-song-to-playlist-form" class="glass-inner form-box">
+        <div class="form-title">Додати пісню до плейлиста</div>
+        <input type="hidden" name="playlistId" value="@pl.Id">
+        <div class="search-bar" style="margin-bottom: 0;">
+            <select name="songId" id="playlist-song-select">
+                @foreach (var s in Model.AvailableSongs)
+                {
+                    <option value="@s.Id">@s.Title — @s.ArtistName (@s.Genre, @s.Duration с)</option>
+                }
+            </select>
+            <button type="submit" id="btn-add-song-to-playlist" class="btn btn-primary btn-sm">Додати</button>
+        </div>
+    </form>
+
+    <h3 class="section-subtitle">Треки у плейлисті</h3>
+    @if (!pl.Songs.Any())
+    {
+        <div class="empty-state">У плейлисті ще немає пісень</div>
+    }
+    else
+    {
+        <div id="playlist-songs-grid" class="songs-grid">
+            @foreach (var song in pl.Songs)
+            {
+                <article class="song-card" data-playlist-song-id="@song.Id">
+                    <div>
+                        <div class="song-header">
+                            <h3 class="song-title">@song.Title</h3>
+                            <span class="id-badge">#@song.Id</span>
+                        </div>
+                        <div class="song-artist">@song.ArtistName</div>
+                    </div>
+                    <div class="song-meta">
+                        <span class="genre-tag">@song.Genre</span>
+                        <span class="duration-text">@($"{song.Duration / 60}:{song.Duration % 60:D2} ({song.Duration} с)")</span>
+                    </div>
+                    <div class="card-actions">
+                        <form method="post" asp-controller="PlaylistsMvc" asp-action="RemoveSong" class="inline-form">
+                            <input type="hidden" name="playlistId" value="@pl.Id">
+                            <input type="hidden" name="songId" value="@song.Id">
+                            <button type="submit" class="btn btn-danger-ghost btn-sm">Прибрати</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>

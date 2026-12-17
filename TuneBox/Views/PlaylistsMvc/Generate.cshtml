@@ -1,0 +1,38 @@
+﻿@model GeneratePlaylistDto
+@{
+    ViewData["Title"] = "Автогенерація плейлиста";
+}
+
+<section class="panel glass form-page">
+    <div class="panel-header">
+        <h2>Автогенерація плейлиста за жанром</h2>
+        <a asp-controller="PlaylistsMvc" asp-action="Index" class="btn btn-ghost btn-sm">← До плейлистів</a>
+    </div>
+
+    <form method="post" asp-controller="PlaylistsMvc" asp-action="Generate" id="generate-playlist-form" class="glass-inner form-box" novalidate>
+        <div asp-validation-summary="All" id="validation-summary" class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="Name">Назва нового плейлиста</label>
+            <input asp-for="Name" id="generate-name" placeholder="Наприклад, Indie Morning Mix">
+            <span asp-validation-for="Name" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Genre">Жанр</label>
+            <input asp-for="Genre" id="generate-genre" placeholder="Наприклад, Indie Rock">
+            <span asp-validation-for="Genre" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MaxDurationSeconds">Максимальна тривалість (сек, 30–1800)</label>
+            <input asp-for="MaxDurationSeconds" type="number" id="generate-max-duration">
+            <span asp-validation-for="MaxDurationSeconds" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" id="btn-generate-playlist" class="btn btn-primary">Згенерувати плейлист</button>
+            <a asp-controller="PlaylistsMvc" asp-action="Index" class="btn btn-ghost">Скасувати</a>
+        </div>
+    </form>
+</section>

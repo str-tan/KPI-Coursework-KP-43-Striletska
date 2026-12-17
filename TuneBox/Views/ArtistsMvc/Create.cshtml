@@ -1,0 +1,32 @@
+﻿@model ArtistCreateUpdateDto
+@{
+    ViewData["Title"] = "Новий виконавець";
+}
+
+<section class="panel glass form-page">
+    <div class="panel-header">
+        <h2>Новий виконавець</h2>
+        <a asp-controller="ArtistsMvc" asp-action="Index" class="btn btn-ghost btn-sm">← Назад</a>
+    </div>
+
+    <form method="post" asp-controller="ArtistsMvc" asp-action="Create" id="artist-form" class="glass-inner form-box" novalidate>
+        <div asp-validation-summary="All" id="validation-summary" class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="Name">Ім'я / назва гурту</label>
+            <input asp-for="Name" id="artist-name" placeholder="Ввести ім'я або назву">
+            <span asp-validation-for="Name" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Country">Країна</label>
+            <input asp-for="Country" id="artist-country" placeholder="Ввести країну">
+            <span asp-validation-for="Country" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" id="btn-save-artist" class="btn btn-primary">Додати</button>
+            <a asp-controller="ArtistsMvc" asp-action="Index" class="btn btn-ghost">Скасувати</a>
+        </div>
+    </form>
+</section>

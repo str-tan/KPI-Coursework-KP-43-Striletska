@@ -1,0 +1,32 @@
+﻿@model PlaylistCreateUpdateDto
+@{
+    ViewData["Title"] = "Новий плейлист";
+}
+
+<section class="panel glass form-page">
+    <div class="panel-header">
+        <h2>Новий плейлист</h2>
+        <a asp-controller="PlaylistsMvc" asp-action="Index" class="btn btn-ghost btn-sm">← Назад</a>
+    </div>
+
+    <form method="post" asp-controller="PlaylistsMvc" asp-action="Create" id="playlist-form" class="glass-inner form-box" novalidate>
+        <div asp-validation-summary="All" id="validation-summary" class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="Name">Назва плейлиста</label>
+            <input asp-for="Name" id="playlist-name" placeholder="Ввести назву плейлиста">
+            <span asp-validation-for="Name" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description">Опис</label>
+            <input asp-for="Description" id="playlist-description" placeholder="Короткий опис (необов'язково)">
+            <span asp-validation-for="Description" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" id="btn-save-playlist" class="btn btn-primary">Створити</button>
+            <a asp-controller="PlaylistsMvc" asp-action="Index" class="btn btn-ghost">Скасувати</a>
+        </div>
+    </form>
+</section>

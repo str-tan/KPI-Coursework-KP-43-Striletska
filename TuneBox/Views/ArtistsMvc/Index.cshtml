@@ -1,0 +1,46 @@
+﻿@model List<ArtistResponseDto>
+@{
+    ViewData["Title"] = "Виконавці";
+}
+
+<section class="panel glass">
+    <div class="panel-header">
+        <h2>Виконавці (@Model.Count)</h2>
+        <a asp-controller="ArtistsMvc" asp-action="Create" id="btn-create-artist" class="btn btn-primary">+ Додати виконавця</a>
+    </div>
+
+    <form method="get" asp-controller="ArtistsMvc" asp-action="Index" class="search-bar">
+        <input type="text" name="search" id="artist-search-input" value="@ViewBag.Search" placeholder="Пошук за ім'ям або країною...">
+        <button type="submit" id="btn-search-artist" class="btn btn-sky btn-sm">Знайти</button>
+        <a asp-controller="ArtistsMvc" asp-action="Index" id="btn-reset-artist-search" class="btn btn-ghost btn-sm">Скинути</a>
+    </form>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">Виконавців не знайдено</div>
+    }
+    else
+    {
+        <div id="artists-grid" class="songs-grid">
+            @foreach (var artist in Model)
+            {
+                <article class="song-card" data-artist-id="@artist.Id">
+                    <div>
+                        <div class="song-header">
+                            <h3 class="song-title">@artist.Name</h3>
+                            <span class="id-badge">#@artist.Id</span>
+                        </div>
+                        <div class="song-artist">@artist.Country</div>
+                    </div>
+                    <div class="card-actions">
+                        <a asp-controller="ArtistsMvc" asp-action="Details" asp-route-id="@artist.Id" class="btn btn-sky btn-sm">Статистика</a>
+                        <a asp-controller="ArtistsMvc" asp-action="Edit" asp-route-id="@artist.Id" class="btn btn-ghost btn-sm">Редагувати</a>
+                        <form method="post" asp-controller="ArtistsMvc" asp-action="Delete" asp-route-id="@artist.Id" class="inline-form">
+                            <button type="submit" class="btn btn-danger-ghost btn-sm">Видалити</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>

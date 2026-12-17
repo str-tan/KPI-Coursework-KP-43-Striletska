@@ -1,0 +1,84 @@
+﻿@model SongsIndexViewModel
+@{
+    ViewData["Title"] = "Пісні";
+}
+
+<section class="panel glass">
+    <div class="panel-header">
+        <h2>Пісні (@Model.Songs.Count)</h2>
+        <a asp-controller="SongsMvc" asp-action="Create" id="btn-create-song" class="btn btn-primary">+ Додати пісню</a>
+    </div>
+
+    <form method="get" asp-controller="SongsMvc" asp-action="Index" id="songs-filter-form" class="glass-inner form-box" novalidate>
+        <div class="form-title">Пошук та фільтрація</div>
+        <div class="filter-grid">
+            <div class="form-group">
+                <label for="filter-query">Пошук (назва / виконавець)</label>
+                <input type="text" name="query" id="filter-query" value="@Model.Query" placeholder="Назва пісні або гурту">
+            </div>
+            <div class="form-group">
+                <label for="filter-genre">Жанр</label>
+                <input type="text" name="genre" id="filter-genre" value="@Model.Genre" placeholder="Наприклад, Indie Rock">
+            </div>
+            <div class="form-group">
+                <label for="filter-artist">Виконавець</label>
+                <select name="artistId" id="filter-artist">
+                    <option value="">— Усі виконавці —</option>
+                    @foreach (var a in Model.Artists)
+                    {
+                        <option value="@a.Id" selected="@(Model.ArtistId == a.Id)">@a.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="filter-min-duration">Мін. тривалість (с)</label>
+                <input type="number" name="minDuration" id="filter-min-duration" value="@Model.MinDuration" placeholder="Від">
+            </div>
+            <div class="form-group">
+                <label for="filter-max-duration">Макс. тривалість (с)</label>
+                <input type="number" name="maxDuration" id="filter-max-duration" value="@Model.MaxDuration" placeholder="До">
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" id="btn-filter-songs" class="btn btn-sky btn-sm">Застосувати фільтр</button>
+            <a asp-controller="SongsMvc" asp-action="Index" id="btn-reset-song-filters" class="btn btn-ghost btn-sm">Скинути</a>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.SearchError))
+    {
+        <div id="search-error" class="alert-banner error" role="alert">@Model.SearchError</div>
+    }
+
+    @if (!Model.Songs.Any())
+    {
+        <div class="empty-state">Пісень не знайдено</div>
+    }
+    else
+    {
+        <div id="songs-grid" class="songs-grid">
+            @foreach (var song in Model.Songs)
+            {
+                <article class="song-card" data-song-id="@song.Id">
+                    <div>
+                        <div class="song-header">
+                            <h3 class="song-title">@song.Title</h3>
+                            <span class="id-badge">#@song.Id</span>
+                        </div>
+                        <div class="song-artist">@(string.IsNullOrEmpty(song.ArtistName) ? $"Виконавець #{song.ArtistId}" : song.ArtistName)</div>
+                    </div>
+                    <div class="song-meta">
+                        <span class="genre-tag">@song.Genre</span>
+                        <span class="duration-text">@($"{song.Duration / 60}:{song.Duration % 60:D2} ({song.Duration} с)")</span>
+                    </div>
+                    <div class="card-actions">
+                        <a asp-controller="SongsMvc" asp-action="Edit" asp-route-id="@song.Id" class="btn btn-ghost btn-sm">Редагувати</a>
+                        <form method="post" asp-controller="SongsMvc" asp-action="Delete" asp-route-id="@song.Id" class="inline-form">
+                            <button type="submit" class="btn btn-danger-ghost btn-sm">Видалити</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>

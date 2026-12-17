@@ -1,0 +1,56 @@
+﻿@model List<PlaylistResponseDto>
+@{
+    ViewData["Title"] = "Плейлисти";
+}
+
+<section class="panel glass">
+    <div class="panel-header">
+        <h2>Плейлисти (@Model.Count)</h2>
+        <div class="card-actions" style="margin-top: 0;">
+            <a asp-controller="PlaylistsMvc" asp-action="Create" id="btn-create-playlist" class="btn btn-primary">+ Новий плейлист</a>
+            <a asp-controller="PlaylistsMvc" asp-action="Generate" id="btn-open-generate" class="btn btn-sky">Автогенерація</a>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">Плейлистів поки немає</div>
+    }
+    else
+    {
+        <div id="playlists-grid" class="songs-grid">
+            @foreach (var pl in Model)
+            {
+                <article class="song-card" data-playlist-id="@pl.Id">
+                    <div>
+                        <div class="song-header">
+                            <h3 class="song-title">@pl.Name</h3>
+                            @if (pl.IsLocked)
+                            {
+                                <span class="lock-badge">Заблоковано</span>
+                            }
+                            else
+                            {
+                                <span class="id-badge">#@pl.Id</span>
+                            }
+                        </div>
+                        <div class="song-artist">@(string.IsNullOrWhiteSpace(pl.Description) ? "Без опису" : pl.Description)</div>
+                    </div>
+
+                    <div class="song-meta">
+                        <span class="genre-tag">@pl.SongsCount треків</span>
+                        <span class="duration-text">@($"{pl.TotalDurationSeconds / 60}:{pl.TotalDurationSeconds % 60:D2} ({pl.TotalDurationSeconds} с)")</span>
+                    </div>
+
+                    <div class="card-actions">
+                        <a asp-controller="PlaylistsMvc" asp-action="Details" asp-route-id="@pl.Id" class="btn btn-sky btn-sm">Відкрити</a>
+                        <a asp-controller="PlaylistsMvc" asp-action="Edit" asp-route-id="@pl.Id" class="btn btn-ghost btn-sm">Редагувати</a>
+                        <form method="post" asp-controller="PlaylistsMvc" asp-action="Delete" asp-route-id="@pl.Id" class="inline-form">
+                            <button type="submit" class="btn btn-danger-ghost btn-sm">Видалити</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>
