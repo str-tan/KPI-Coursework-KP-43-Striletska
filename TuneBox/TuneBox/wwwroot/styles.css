@@ -1,0 +1,643 @@
+﻿:root {
+    --pale-sky: #E6FBDA;
+    --sky-blue: #84D175;
+    --dusty-grape: #3E5BA3;
+    --bone: #FFF8D2;
+    --hot-fuchsia: #84D175;
+    --bg-dark: #0C2D45;
+    --glass-bg: rgba(62, 91, 163, 0.18);
+    --glass-inner-bg: rgba(12, 45, 69, 0.55);
+    --glass-border: rgba(230, 251, 218, 0.14);
+    --glass-border-hover: rgba(132, 209, 117, 0.45);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--pale-sky);
+    min-height: 100vh;
+    line-height: 1.5;
+    padding-bottom: 48px;
+    overflow-x: hidden;
+}
+
+/* ФОНОВІ ГРАДІЄНТНІ ФІГУРИ */
+
+.bg-shapes {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: 0.25;
+    animation: floatBlob 18s ease-in-out infinite alternate;
+}
+
+.blob-fuchsia {
+    width: 460px;
+    height: 460px;
+    top: -120px;
+    left: -100px;
+    background: radial-gradient(circle, var(--hot-fuchsia) 0%, rgba(132, 209, 117, 0) 72%);
+}
+
+.blob-sky {
+    width: 520px;
+    height: 520px;
+    bottom: -140px;
+    right: -100px;
+    background: radial-gradient(circle, var(--sky-blue) 0%, rgba(132, 209, 117, 0) 72%);
+    animation-delay: -6s;
+}
+
+.blob-grape {
+    width: 420px;
+    height: 420px;
+    top: 38%;
+    left: 42%;
+    background: radial-gradient(circle, var(--dusty-grape) 0%, rgba(62, 91, 163, 0) 70%);
+    opacity: 0.3;
+    animation-delay: -11s;
+}
+
+@keyframes floatBlob {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(35px, -25px) scale(1.08);
+    }
+
+    100% {
+        transform: translate(-25px, 30px) scale(0.95);
+    }
+}
+
+/* КОНТЕЙНЕР ТА СКЛО */
+
+.container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+.panel.glass {
+    background: rgba(12, 45, 69, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(230, 251, 218, 0.14);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.glass-inner {
+    background: var(--glass-inner-bg);
+    border: 1px solid rgba(230, 251, 218, 0.12);
+    border-radius: 14px;
+}
+
+/* ШАПКА */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    margin-bottom: 24px;
+    padding: 16px 0;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    filter: drop-shadow(0 0 12px rgba(132, 209, 117, 0.45));
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+    .brand-logo:hover {
+        transform: rotate(-6deg) scale(1.06);
+    }
+
+.brand h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--pale-sky), var(--sky-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--bone);
+    opacity: 0.85;
+}
+
+.stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.stat-pill {
+    font-size: 13px;
+    color: var(--bone);
+    background: rgba(62, 91, 163, 0.22);
+    border: 1px solid rgba(230, 251, 218, 0.14);
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+    .stat-pill strong {
+        color: var(--sky-blue);
+        margin-left: 4px;
+    }
+
+/* ДВОХКОЛОНОЧНИЙ МАКЕТ */
+
+.layout-grid {
+    display: grid;
+    grid-template-columns: 370px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.panel {
+    border-radius: 20px;
+    padding: 22px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.panel-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.panel h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    color: var(--pale-sky);
+}
+
+/* ПОШУК ТА ФОРМИ */
+
+.search-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+    .search-bar input {
+        flex: 1;
+        min-width: 0;
+    }
+
+.form-box {
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.form-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--sky-blue);
+    margin-bottom: 12px;
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.form-grid-2 .form-group {
+    margin-bottom: 0;
+}
+
+label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--bone);
+}
+
+input, select {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(230, 251, 218, 0.18);
+    background: rgba(12, 45, 69, 0.78);
+    color: var(--pale-sky);
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    input::placeholder {
+        color: rgba(255, 248, 210, 0.45);
+    }
+
+    input:focus, select:focus {
+        outline: none;
+        border-color: var(--sky-blue);
+        box-shadow: 0 0 0 3px rgba(132, 209, 117, 0.22);
+    }
+
+    select option {
+        background-color: #0C2D45;
+        color: var(--pale-sky);
+    }
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+/* КНОПКИ */
+
+.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    white-space: nowrap;
+}
+
+    .btn:active {
+        transform: scale(0.97);
+    }
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    border-radius: 8px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #84D175, #A0E58E);
+    color: #0C2D45;
+    box-shadow: 0 3px 12px rgba(132, 209, 117, 0.2);
+}
+
+    .btn-primary:hover {
+        box-shadow: 0 4px 18px rgba(132, 209, 117, 0.35);
+    }
+
+.btn-sky {
+    background: rgba(132, 209, 117, 0.16);
+    color: var(--sky-blue);
+    border: 1px solid rgba(132, 209, 117, 0.4);
+}
+
+    .btn-sky:hover {
+        background: rgba(132, 209, 117, 0.28);
+    }
+
+.btn-ghost {
+    background: rgba(230, 251, 218, 0.08);
+    color: var(--pale-sky);
+    border: 1px solid rgba(230, 251, 218, 0.16);
+}
+
+    .btn-ghost:hover {
+        background: rgba(230, 251, 218, 0.16);
+    }
+
+.btn-danger-ghost {
+    background: rgba(255, 92, 119, 0.12);
+    color: #ff8095;
+    border: 1px solid rgba(255, 92, 119, 0.35);
+}
+
+    .btn-danger-ghost:hover {
+        background: rgba(255, 92, 119, 0.25);
+        color: #ffffff;
+    }
+
+/* КАРТКИ ВИКОНАВЦІВ */
+
+.artists-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.artist-card {
+    background: rgba(62, 91, 163, 0.16);
+    border: 1px solid rgba(230, 251, 218, 0.12);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+    .artist-card:hover {
+        background: rgba(62, 91, 163, 0.3);
+        border-color: rgba(132, 209, 117, 0.45);
+        transform: translateY(-1px);
+    }
+
+    .artist-card.active {
+        background: rgba(132, 209, 117, 0.12);
+        border-color: rgba(132, 209, 117, 0.65);
+        box-shadow: inset 3px 0 0 var(--sky-blue);
+    }
+
+.artist-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.artist-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--pale-sky);
+}
+
+.artist-country {
+    font-size: 13px;
+    color: var(--bone);
+    margin-top: 2px;
+}
+
+.id-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--bone);
+    background: rgba(62, 91, 163, 0.35);
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* КАРТКИ ПІСЕНЬ */
+
+.songs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+}
+
+.song-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(62, 91, 163, 0.16);
+    border: 1px solid rgba(230, 251, 218, 0.12);
+    border-radius: 13px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+    .song-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 16px;
+        width: 36px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--sky-blue), var(--pale-sky));
+        opacity: 0.85;
+    }
+
+    .song-card:hover {
+        background: rgba(62, 91, 163, 0.3);
+        border-color: rgba(132, 209, 117, 0.45);
+        transform: translateY(-2px);
+    }
+
+.song-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.song-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--pale-sky);
+    word-break: break-word;
+}
+
+.song-artist {
+    font-size: 13px;
+    color: var(--bone);
+    margin-top: 4px;
+}
+
+.song-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.genre-tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sky-blue);
+    background: rgba(132, 209, 117, 0.12);
+    border: 1px solid rgba(132, 209, 117, 0.28);
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.duration-text {
+    font-size: 12.5px;
+    color: var(--bone);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ФІЛЬТР ТА СПОВІЩЕННЯ */
+
+.filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(132, 209, 117, 0.16);
+    border: 1px solid rgba(132, 209, 117, 0.45);
+    color: var(--pale-sky);
+    padding: 4px 10px 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.filter-clear {
+    background: none;
+    border: none;
+    color: var(--pale-sky);
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    opacity: 0.8;
+}
+
+    .filter-clear:hover {
+        opacity: 1;
+    }
+
+.toast {
+    position: fixed;
+    top: 84px;
+    right: 24px;
+    z-index: 50;
+    max-width: 420px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    animation: slideIn 0.25s ease;
+}
+
+    .toast.success {
+        background: rgba(12, 45, 69, 0.94);
+        border: 1px solid var(--sky-blue);
+        color: var(--pale-sky);
+    }
+
+    .toast.error {
+        background: rgba(42, 16, 26, 0.94);
+        border: 1px solid #ff5c77;
+        color: #ffd6de;
+    }
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--bone);
+    opacity: 0.75;
+    font-size: 14px;
+    border: 1px dashed rgba(230, 251, 218, 0.16);
+    border-radius: 14px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ФОКУС КЛАВІАТУРИ */
+
+button:focus-visible,
+.artist-card:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--sky-blue);
+    outline-offset: 3px;
+}
+
+/* АДАПТИВНІСТЬ ТА ДОСТУПНІСТЬ */
+
+@media (max-width: 920px) {
+    .layout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

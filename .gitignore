@@ -424,3 +424,11 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# SQL Server files
+*.db
+*.db-shm
+*.db-wal
+
+# Serilog files
+Logs/

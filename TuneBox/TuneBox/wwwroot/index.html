@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TuneBox — Музична бібліотека</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Декоративні розмиті градієнтні фігури на фоні -->
+    <div class="bg-shapes" aria-hidden="true">
+        <div class="blob blob-fuchsia"></div>
+        <div class="blob blob-sky"></div>
+        <div class="blob blob-grape"></div>
+    </div>
+
+    <!-- Спливаюче повідомлення (Toast) -->
+    <div id="notification" class="toast hidden" role="alert"></div>
+
+    <!-- Шапка -->
+    <header class="header glass">
+        <div class="container header-inner">
+            <div class="brand">
+                <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="hpGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#84D175" />
+                            <stop offset="100%" stop-color="#E6FBDA" />
+                        </linearGradient>
+                        <linearGradient id="boltGrad" x1="26" y1="20" x2="39" y2="48" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFF8D2" />
+                            <stop offset="100%" stop-color="#84D175" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Дужка навушників -->
+                    <path d="M15 35V29C15 18.5 22.6 11 32 11C41.4 11 49 18.5 49 29V35"
+                          stroke="url(#hpGrad)" stroke-width="5.5" stroke-linecap="round" />
+                    <!-- Ліва та права чаші -->
+                    <rect x="9" y="32" width="11" height="21" rx="5" fill="url(#hpGrad)" />
+                    <rect x="44" y="32" width="11" height="21" rx="5" fill="url(#hpGrad)" />
+                    <!-- Акцентні амбушюри -->
+                    <rect x="19" y="35" width="4" height="15" rx="2" fill="#3E5BA3" />
+                    <rect x="41" y="35" width="4" height="15" rx="2" fill="#3E5BA3" />
+                    <!-- Блискавка по центру -->
+                    <path d="M34.5 21L26 34.5H32.2L29.5 47L39 31.5H32.8L34.5 21Z" fill="url(#boltGrad)" />
+                </svg>
+                <div>
+                    <h1>TuneBox</h1>
+                    <p class="subtitle">Музична бібліотека</p>
+                </div>
+            </div>
+            <div class="stats">
+                <span class="stat-pill">Виконавців: <strong id="artists-count">0</strong></span>
+                <span class="stat-pill">Пісень: <strong id="songs-count">0</strong></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Двохколоночний макет -->
+    <main class="container layout-grid">
+
+        <!-- ЛІВА КОЛОНКА: ВИКОНАВЦІ -->
+        <aside class="panel glass">
+            <div class="panel-header">
+                <h2>Виконавці</h2>
+                <button type="button" id="btn-delete-all-artists" class="btn btn-danger-ghost btn-sm">Видалити всіх</button>
+            </div>
+
+            <!-- Пошук виконавця за ID -->
+            <div class="search-bar">
+                <input type="number" id="search-artist-id" min="1"
+                       placeholder="Ввести ID..."
+                       aria-label="Пошук виконавця за ID">
+
+                <button type="button" id="btn-find-artist" class="btn btn-sky btn-sm">Знайти</button>
+                <button type="button" id="btn-reset-artists" class="btn btn-ghost btn-sm">Всі</button>
+            </div>
+
+            <!-- Форма додавання / редагування виконавця -->
+            <form id="artist-form" class="glass-inner form-box">
+                <div class="form-title" id="artist-form-title">Новий виконавець</div>
+                <input type="hidden" id="artist-id">
+                <div class="form-group">
+                    <label for="artist-name">Ім'я / назва гурту</label>
+                    <input type="text" id="artist-name" required placeholder="Ввести ім'я або назву">
+                </div>
+                <div class="form-group">
+                    <label for="artist-country">Країна</label>
+                    <input type="text" id="artist-country" required placeholder="Ввести країну">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="artist-submit-btn" class="btn btn-primary">Додати</button>
+                    <button type="button" id="artist-cancel-btn" class="btn btn-ghost hidden">Скасувати</button>
+                </div>
+            </form>
+
+            <!-- Картки виконавців -->
+            <div id="artists-list" class="artists-list">
+                <div class="empty-state">Завантаження виконавців...</div>
+            </div>
+        </aside>
+
+        <!-- ПРАВА КОЛОНКА: ПІСНІ -->
+        <section class="panel glass">
+            <div class="panel-header">
+                <div class="panel-title-wrap">
+                    <h2>Пісні</h2>
+                    <div id="songs-filter-badge" class="filter-pill hidden">
+                        <span id="songs-filter-text"></span>
+                        <button type="button" id="btn-clear-artist-filter"
+                                class="filter-clear"
+                                title="Показати всі пісні"
+                                aria-label="Очистити фільтр виконавця">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+                <button type="button" id="btn-delete-all-songs" class="btn btn-danger-ghost btn-sm">Видалити всі</button>
+            </div>
+
+            <!-- Пошук пісні за ID -->
+            <div class="search-bar">
+                <input type="number" id="search-song-id" min="1"
+                       placeholder="Пошук пісні..."
+                       aria-label="Пошук пісні за ID">
+
+                <button type="button" id="btn-find-song" class="btn btn-sky btn-sm">Знайти</button>
+                <button type="button" id="btn-reset-songs" class="btn btn-ghost btn-sm">Показати всі</button>
+            </div>
+
+            <!-- Форма додавання / редагування пісні -->
+            <form id="song-form" class="glass-inner form-box">
+                <div class="form-title" id="song-form-title">Нова пісня</div>
+                <input type="hidden" id="song-id">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="song-title">Назва пісні</label>
+                        <input type="text" id="song-title" required placeholder="Ввести назву пісні">
+                    </div>
+                    <div class="form-group">
+                        <label for="song-duration">Тривалість (сек)</label>
+                        <input type="number" id="song-duration" min="1" required placeholder="Вказати тривалість">
+                    </div>
+                    <div class="form-group">
+                        <label for="song-genre">Жанр</label>
+                        <input type="text" id="song-genre" required placeholder="Ввести жанр">
+                    </div>
+                    <div class="form-group">
+                        <label for="song-artist-id">Виконавець</label>
+                        <select id="song-artist-id" required>
+                            <option value="">— Обрати виконавця —</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="song-submit-btn" class="btn btn-primary">Додати пісню</button>
+                    <button type="button" id="song-cancel-btn" class="btn btn-ghost hidden">Скасувати</button>
+                </div>
+            </form>
+
+            <!-- Сітка карток пісень -->
+            <div id="songs-grid" class="songs-grid">
+                <div class="empty-state">Завантаження пісень...</div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
