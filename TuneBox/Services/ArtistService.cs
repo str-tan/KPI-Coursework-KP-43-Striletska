@@ -13,6 +13,7 @@ namespace TuneBox.Services
         // Ключі кешу
         private const string AllArtistsCacheKey = "artists_all";
         private const string AllSongsCacheKey = "songs_all";
+        private const string AllPlaylistsCacheKey = "playlists_all";
         private static string ArtistCacheKey(int id) => $"artist_{id}";
         private static string ArtistSongsCacheKey(int artistId) => $"artist_{artistId}_songs";
         private static string SongCacheKey(int id) => $"song_{id}";
@@ -84,6 +85,9 @@ namespace TuneBox.Services
         public ArtistResponseDto CreateArtist(ArtistCreateUpdateDto newArtistDto)
         {
             var artist = _mapper.Map<Artist>(newArtistDto);
+            artist.Name = artist.Name.Trim();
+            artist.Country = artist.Country.Trim();
+
             _artistRepository.Add(artist);
 
             // Інвалідація кешу списку виконавців
@@ -98,11 +102,15 @@ namespace TuneBox.Services
             if (existingArtist == null) return false;
 
             _mapper.Map(updatedArtistDto, existingArtist);
+            existingArtist.Name = existingArtist.Name.Trim();
+            existingArtist.Country = existingArtist.Country.Trim();
+
             _artistRepository.Update(existingArtist);
 
             // Інвалідація кешу списку та конкретного виконавця
             _cache.Remove(AllArtistsCacheKey);
             _cache.Remove(ArtistCacheKey(id));
+            _cache.Remove(AllSongsCacheKey);
             return true;
         }
 
@@ -121,6 +129,7 @@ namespace TuneBox.Services
             _cache.Remove(AllArtistsCacheKey);
             _cache.Remove(ArtistCacheKey(id));
             _cache.Remove(ArtistSongsCacheKey(id));
+            _cache.Remove(AllPlaylistsCacheKey);
 
             if (artistSongs.Any())
             {
@@ -166,6 +175,40 @@ namespace TuneBox.Services
             var cacheDuration = _optionsMonitor.CurrentValue.CacheDurationSeconds;
             _cache.Set(cacheKey, result, TimeSpan.FromSeconds(cacheDuration));
             return result;
+        }
+
+        // Розрахунок статистики по виконавцю
+        public ArtistStatisticsDto? GetArtistStatistics(int id)
+        {
+            var artist = _artistRepository.GetById(id);
+            if (artist == null) return null;
+
+            var songs = _songRepository.GetByArtistId(id).ToList();
+            var maxLimit = _optionsMonitor.CurrentValue.MaxSongsPerArtist;
+            var totalDuration = songs.Sum(s => s.Duration);
+            var averageDuration = songs.Count == 0 ? 0.0 : Math.Round((double)totalDuration / songs.Count, 2);
+            var topGenre = songs.Count == 0
+                ? "N/A"
+                : songs.GroupBy(s => s.Genre.Trim(), StringComparer.OrdinalIgnoreCase)
+                    .OrderByDescending(g => g.Count())
+                    .ThenBy(g => g.Key)
+                    .First().Key;
+            var limitUsagePercent = maxLimit > 0
+                ? Math.Round((double)songs.Count / maxLimit * 100, 1)
+                : 0.0;
+
+            return new ArtistStatisticsDto
+            {
+                ArtistId = artist.Id,
+                ArtistName = artist.Name,
+                Country = artist.Country,
+                SongsCount = songs.Count,
+                MaxSongsLimit = maxLimit,
+                LimitUsagePercent = limitUsagePercent,
+                TotalDurationSeconds = totalDuration,
+                AverageDurationSeconds = averageDuration,
+                TopGenre = topGenre
+            };
         }
     }
 }

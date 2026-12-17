@@ -88,5 +88,25 @@ namespace TuneBox.Controllers
             _songService.DeleteAllSongs();
             return NoContent();
         }
+
+        // GET: api/songs/search?query=...&genre=...&artistId=...&minDuration=...&maxDuration=...
+        [HttpGet("search")]
+        public ActionResult<IEnumerable<SongResponseDto>> SearchSongs(
+            [FromQuery] string? query,
+            [FromQuery] string? genre,
+            [FromQuery] int? artistId,
+            [FromQuery] int? minDuration,
+            [FromQuery] int? maxDuration)
+        {
+            try
+            {
+                var result = _songService.SearchSongs(query, genre, artistId, minDuration, maxDuration);
+                return Ok(result);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }

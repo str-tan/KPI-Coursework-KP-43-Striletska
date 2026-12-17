@@ -8,6 +8,7 @@
         public int Duration { get; set; }
         public string Genre { get; set; } = string.Empty;
         public int ArtistId { get; set; }
+        public string ArtistName { get; set; } = string.Empty;
     }
 
     // Використовується при POST/PUT-запитах

@@ -89,5 +89,18 @@ namespace TuneBox.Controllers
 
             return Ok(artistSongs);
         }
+
+        // GET: api/artists/{id}/statistics
+        [HttpGet("{id}/statistics")]
+        public ActionResult<ArtistStatisticsDto> GetArtistStatistics(int id)
+        {
+            var stats = _artistService.GetArtistStatistics(id);
+            if (stats == null)
+            {
+                return NotFound($"Artist with ID {id} not found.");
+            }
+
+            return Ok(stats);
+        }
     }
 }

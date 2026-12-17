@@ -4,13 +4,18 @@
     {
         public const string SectionName = "TuneBox";
 
-        // Максимальна кількість пісень в одного виконавця
         public int MaxSongsPerArtist { get; set; } = 5;
 
-        // Максимальна дозволена тривалість пісні (у секундах)
+        public int MinSongDurationSeconds { get; set; } = 10;
+
         public int MaxSongDurationSeconds { get; set; } = 600;
 
-        // Час життя кешу в секундах
+        public int MaxSongsPerPlaylist { get; set; } = 10;
+       
+        public int MaxPlaylistDurationSeconds { get; set; } = 1800;
+  
+        public int MinAutoPlaylistDurationSeconds { get; set; } = 30;
+
         public int CacheDurationSeconds { get; set; } = 60;
     }
 }

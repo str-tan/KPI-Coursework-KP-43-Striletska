@@ -44,7 +44,8 @@ namespace TuneBox
                 cfg.AddProfile<TuneBoxProfile>();
             });
 
-            builder.Services.AddControllers();
+            // MVC + API контролери
+            builder.Services.AddControllersWithViews();
 
             // FluentValidation
             builder.Services.AddFluentValidationAutoValidation();
@@ -53,10 +54,12 @@ namespace TuneBox
             // РЕПОЗИТОРІЇ
             builder.Services.AddScoped<IArtistRepository, ArtistRepository>();
             builder.Services.AddScoped<ISongRepository, SongRepository>();
+            builder.Services.AddScoped<IPlaylistRepository, PlaylistRepository>();
 
             // СЕРВІСИ
             builder.Services.AddScoped<ArtistService>();
             builder.Services.AddScoped<SongService>();
+            builder.Services.AddScoped<PlaylistService>();
 
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
@@ -83,9 +86,14 @@ namespace TuneBox
 
             // Роздачу клієнтської частини з wwwroot
             app.UseDefaultFiles();
-            app.UseStaticFiles(); 
+            app.UseStaticFiles();
 
+            app.UseRouting();
             app.UseAuthorization();
+
+            app.MapControllerRoute(
+                name: "default",
+                pattern: "{controller=Home}/{action=Index}/{id?}");
             app.MapControllers();
 
             app.Run();

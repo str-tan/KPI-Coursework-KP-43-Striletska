@@ -1,4 +1,5 @@
-﻿using TuneBox.Models;
+﻿using Microsoft.EntityFrameworkCore;
+using TuneBox.Models;
 using TuneBox.Repositories.Interfaces;
 
 namespace TuneBox.Repositories
@@ -14,18 +15,18 @@ namespace TuneBox.Repositories
             _logger = logger;
         }
 
-    
+
         public IEnumerable<Song> GetAll()
         {
             _logger.LogInformation("DB: Fetching all songs");
-            return _context.Songs.ToList();
+            return _context.Songs.Include(s => s.Artist).ToList();
         }
 
-       
+
         public Song? GetById(int id)
         {
             _logger.LogInformation("DB: Fetching song with ID {SongId}", id);
-            var song = _context.Songs.FirstOrDefault(s => s.Id == id);
+            var song = _context.Songs.Include(s => s.Artist).FirstOrDefault(s => s.Id == id);
 
             if (song == null)
             {
@@ -35,14 +36,14 @@ namespace TuneBox.Repositories
             return song;
         }
 
-        
+
         public IEnumerable<Song> GetByArtistId(int artistId)
         {
             _logger.LogInformation("DB: Fetching songs for artist ID {ArtistId}", artistId);
-            return _context.Songs.Where(s => s.ArtistId == artistId).ToList();
+            return _context.Songs.Include(s => s.Artist).Where(s => s.ArtistId == artistId).ToList();
         }
 
-        
+
         public void Add(Song song)
         {
             _context.Songs.Add(song);
@@ -50,7 +51,7 @@ namespace TuneBox.Repositories
             _logger.LogInformation("Song {SongId} ({SongTitle}) created successfully for artist {ArtistId}", song.Id, song.Title, song.ArtistId);
         }
 
-       
+
         public void Update(Song song)
         {
             _context.Songs.Update(song);
@@ -58,7 +59,7 @@ namespace TuneBox.Repositories
             _logger.LogInformation("Song {SongId} updated successfully", song.Id);
         }
 
-    
+
         public void Delete(Song song)
         {
             _context.Songs.Remove(song);
@@ -66,7 +67,7 @@ namespace TuneBox.Repositories
             _logger.LogInformation("Song {SongId} deleted successfully", song.Id);
         }
 
-       
+
         public void DeleteAll()
         {
             _context.Songs.RemoveRange(_context.Songs);
